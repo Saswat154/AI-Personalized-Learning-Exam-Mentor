@@ -28,6 +28,16 @@ st.set_page_config(
 init_db()
 inject_custom_css()
 
+# Ensure a demo student account exists for quick testing
+register_student(
+    full_name="Demo Student",
+    email="demo@ailearning.com",
+    password="DemoUser123",
+    confirm_password="DemoUser123",
+    education_level="Undergraduate",
+    learning_interests="Python, Machine Learning, Data Science",
+)
+
 
 def render_auth_page() -> None:
     """Render Login and Registration tabs for unauthenticated users."""
@@ -52,6 +62,16 @@ def render_auth_page() -> None:
                     st.rerun()
                 else:
                     st.error(res.message)
+
+            st.caption("Demo Account: `demo@ailearning.com` / `DemoUser123`")
+            if st.button("One-Click Demo Login", use_container_width=True):
+                res = login_student("demo@ailearning.com", "DemoUser123")
+                if res.success:
+                    st.session_state["user_id"] = res.user_id
+                    st.session_state["student_uid"] = res.student_uid
+                    st.session_state["full_name"] = res.full_name
+                    st.session_state["email"] = res.email
+                    st.rerun()
 
         with tab_reg:
             with st.form("register_form"):

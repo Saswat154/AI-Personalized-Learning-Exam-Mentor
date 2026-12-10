@@ -33,7 +33,22 @@ def inject_custom_css() -> None:
         /* Global Dark Navy & Charcoal Theme */
         .stApp {
             background: linear-gradient(180deg, #0B1120 0%, #111827 100%);
-            color: #E2E8F0;
+            color: #F8FAFC;
+        }
+        /* Ensure form labels, tabs, and inputs are clearly visible */
+        label, .stMarkdown, .stTextInput label, .stSelectbox label, .stTextArea label, .stNumberInput label {
+            color: #E2E8F0 !important;
+        }
+        input, textarea, [data-baseweb="select"] > div {
+            background-color: #1E293B !important;
+            color: #F8FAFC !important;
+            border-color: rgba(148, 163, 184, 0.3) !important;
+        }
+        [data-baseweb="tab"] {
+            color: #CBD5E1 !important;
+        }
+        [data-baseweb="tab"][aria-selected="true"] {
+            color: #A78BFA !important;
         }
         [data-testid="stSidebar"] {
             background-color: #0F172A;
