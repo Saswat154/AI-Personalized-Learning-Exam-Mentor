@@ -50,7 +50,7 @@ class Settings:
 
     # Gemini API
     GEMINI_API_KEY: str = _get_secret("GEMINI_API_KEY", "")
-    GEMINI_MODEL: str = _get_secret("GEMINI_MODEL", "gemini-2.5-flash")
+    GEMINI_MODEL: str = _get_secret("GEMINI_MODEL", "gemini-3.5-flash-lite")
     GEMINI_TIMEOUT_SECONDS: int = int(_get_secret("GEMINI_TIMEOUT_SECONDS", "60"))
 
     # Database
