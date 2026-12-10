@@ -2,6 +2,7 @@
 Application settings loaded from environment variables and Streamlit secrets.
 """
 import os
+import tempfile
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -10,6 +11,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Load .env file if present
 load_dotenv(BASE_DIR / ".env")
+
+
+def _is_writable_dir(path: Path) -> bool:
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        test_file = path / ".write_test"
+        test_file.touch()
+        test_file.unlink()
+        return True
+    except Exception:
+        return False
+
+
+_WRITABLE_BASE = BASE_DIR if _is_writable_dir(BASE_DIR) else Path(tempfile.gettempdir()) / "ai_learning_mentor"
+_WRITABLE_BASE.mkdir(parents=True, exist_ok=True)
 
 
 def _get_secret(key: str, default: str = "") -> str:
@@ -39,13 +55,13 @@ class Settings:
 
     # Database
     DATABASE_URL: str = _get_secret(
-        "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'learning_mentor.db').as_posix()}"
+        "DATABASE_URL", f"sqlite:///{(_WRITABLE_BASE / 'learning_mentor.db').as_posix()}"
     )
 
     # Storage
-    UPLOAD_DIR: Path = BASE_DIR / "storage" / "uploads"
+    UPLOAD_DIR: Path = _WRITABLE_BASE / "storage" / "uploads"
     CHROMA_PERSIST_DIRECTORY: str = _get_secret(
-        "CHROMA_PERSIST_DIRECTORY", str(BASE_DIR / "storage" / "chroma_db")
+        "CHROMA_PERSIST_DIRECTORY", str(_WRITABLE_BASE / "storage" / "chroma_db")
     )
 
     # Embeddings & RAG
